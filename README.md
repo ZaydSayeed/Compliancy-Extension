@@ -5,16 +5,36 @@ A Chrome Extension + FastAPI backend that helps Muslim investors check if stocks
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Who it's for:** Muslim retail investors who read about stocks on news sites, Reddit or X and want
+to know whether a company passes Shariah screening without leaving the page.
+
+**Built with:** a Manifest V3 Chrome extension (plain JavaScript, HTML and CSS) and a Python FastAPI
+backend that uses httpx, BeautifulSoup and Pydantic.
+
+## 🚧 Project Status
+
+This is an early, working prototype that I'm actively building. The extension, the API and the
+AAOIFI rule engine all run end to end, but the verdicts **are not yet based on real financial data**:
+
+- The AAOIFI screen runs on mock figures for five tickers (`AAPL`, `TSLA`, `MSFT`, `JPM`, `BUD`).
+  Any other ticker currently gets default figures, so its verdict is not meaningful.
+- Muslim Xchange is read from page text; Zoya and Musaffa are placeholders.
+
+Wiring in real SEC filings, fixing the known bugs and adding tests is the next stretch of work.
+See **[ROADMAP.md](ROADMAP.md)**.
+
 ## ✨ Features
 
-- **Hover Detection**: Automatically detects stock tickers when hovering over text on any webpage
-- **Floating Widget**: Displays instant compliance status (Halal ✅ / Not Halal ❌) next to the cursor
+- **Hover Detection**: Detects stock tickers when hovering over text on any webpage
+- **Floating Widget**: Displays compliance status (Halal ✅ / Not Halal ❌) next to the cursor
 - **Detailed Breakdown**: Click to see full compliance analysis with pass/fail for each rule
-- **Multiple Data Sources**: Aggregates data from trusted Shariah screening providers:
-  - 🥇 Zoya (Primary)
-  - 🥈 Muslim Xchange (Secondary)
-  - 🥉 Musaffa (Tertiary)
-  - 📊 AAOIFI Rule-based Screening (Fallback)
+- **Popup Lookup**: Type any ticker into the toolbar popup for a manual check
+- **Layered Sources**: Checks screening providers in priority order and falls back to its own
+  AAOIFI rule-based screen:
+  - 🥇 Zoya (planned)
+  - 🥈 Muslim Xchange (page-text reader)
+  - 🥉 Musaffa (planned)
+  - 📊 AAOIFI Rule-based Screening (fallback, currently on mock data)
 
 ## 📁 Folder Structure
 
@@ -22,6 +42,7 @@ A Chrome Extension + FastAPI backend that helps Muslim investors check if stocks
 .
 ├── backend/
 │   ├── app.py                    # FastAPI main application
+│   ├── models.py                 # Shared Pydantic response models
 │   ├── requirements.txt          # Python dependencies
 │   ├── scrapers/
 │   │   ├── __init__.py
@@ -44,6 +65,8 @@ A Chrome Extension + FastAPI backend that helps Muslim investors check if stocks
 │   ├── popup.html               # Extension popup UI
 │   └── popup.js                 # Popup interaction logic
 │
+├── LICENSE
+├── ROADMAP.md
 └── README.md
 ```
 
@@ -51,7 +74,7 @@ A Chrome Extension + FastAPI backend that helps Muslim investors check if stocks
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.9+ (tested on 3.14)
 - Google Chrome browser
 - Node.js (optional, for development)
 
@@ -193,14 +216,14 @@ The AAOIFI (Accounting and Auditing Organization for Islamic Financial Instituti
 
 ## 🗺️ Roadmap
 
-- [ ] **Real Scraper Implementations**: Connect to actual Zoya, Muslim Xchange, and Musaffa APIs
-- [ ] **Live Financial Data**: Integrate Yahoo Finance or Alpha Vantage for real-time data
-- [ ] **Watchlist Feature**: Save and track multiple tickers
-- [ ] **Notifications**: Alert when compliance status changes
-- [ ] **Portfolio Analysis**: Analyze entire portfolio for compliance
-- [ ] **Mobile App**: React Native companion app
-- [ ] **Historical Data**: Show compliance history over time
-- [ ] **Scholar Opinions**: Include fatwa references for edge cases
+The full plan, with known bugs and time estimates, is in **[ROADMAP.md](ROADMAP.md)**. The headlines:
+
+- Real financial data from SEC EDGAR filings in place of the mock figures
+- Fix unknown tickers being reported as compliant, and ordinary words being read as tickers
+- Test suite and CI for the rule engine, the API and ticker detection
+- Choice of screening methodology (AAOIFI, S&P Shariah, MSCI)
+- Watchlist, portfolio screening and a dividend purification calculator
+- Hosted backend and a Chrome Web Store release
 
 ## 🛠️ Development
 
@@ -231,7 +254,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## ⚠️ Disclaimer
 
